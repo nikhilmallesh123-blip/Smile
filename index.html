@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smile</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    button {
+      padding: 15px 35px;
+      font-size: 20px;
+      border: none;
+      border-radius: 30px;
+      background: #ff7a7a;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .message {
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .message img {
+      width: 250px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .message h1 {
+      color: #333;
+      font-weight: 400;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- First screen -->
+    <div id="choice">
+      <button onclick="showSmile()">Click Me 😊</button>
+    </div>
+
+    <!-- After click -->
+    <div id="smile" class="hidden message">
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e"
+           alt="Smile">
+      <h1>Smile 😊<br>You look beautiful</h1>
+    </div>
+  </div>
+
+  <script>
+    function showSmile() {
+      document.getElementById("choice").classList.add("hidden");
+      document.getElementById("smile").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
